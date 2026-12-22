@@ -13,6 +13,13 @@ strictDepBuilds: true
 
 overrides:
   js-yaml: 4.3.2
+  # linkinator 8.1.0 は glob 13 系を要求し、通常更新では修正版へ到達しないため固定する。
+  # glob とその minimatch の脆弱性を解消。上流が安全な版を採用したら解除する。
+  'linkinator@8.1.0>glob': 14.0.6
+  # SVGO 4.1.0 / css-select 6.0.0 は css-what 7 系を要求するため、修正版を指定する。
+  # SVG 最適化・CSS セレクターの互換性を検証。上流が 8.1.0 以降を採用したら解除する。
+  'svgo@4.1.0>css-what': 8.1.0
+  'css-select@6.0.0>css-what': 8.1.0
 
 allowBuilds:
   esbuild: true
